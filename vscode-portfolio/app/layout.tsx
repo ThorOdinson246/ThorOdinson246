@@ -48,6 +48,33 @@ export const metadata: Metadata = {
   },
 };
 
+// Structured data so search engines can associate the name, site, and profiles
+// (helps knowledge-panel / sitelinks eligibility).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://mukeshpoudel.com.np/#person",
+      name: "Mukesh Poudel",
+      url: "https://mukeshpoudel.com.np",
+      jobTitle: "Software and ML/AI Engineer",
+      sameAs: [
+        "https://github.com/ThorOdinson246",
+        "https://www.linkedin.com/in/mukesh-poudel-246mp",
+        "https://scholar.google.com/citations?user=0jDDwToAAAAJ",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mukeshpoudel.com.np/#website",
+      name: "Mukesh Poudel",
+      url: "https://mukeshpoudel.com.np",
+      author: { "@id": "https://mukeshpoudel.com.np/#person" },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -56,6 +83,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`h-full antialiased ${ubuntu.variable} ${kalam.variable} ${caveat.variable}`}>
       <body className="h-full">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ThemeManager />
         {children}
       </body>

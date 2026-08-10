@@ -15,6 +15,7 @@ export interface Project {
   tech: string[];
   image?: string;
   install?: string;
+  stars?: number;
   links: ProjectLink[];
   pageTabId?: string;
 }
@@ -70,14 +71,19 @@ export const projects: Project[] = [
     links: [{ label: "Visit benefitflow.us", href: "https://www.benefitflow.us", icon: "external" }],
   },
   {
-    slug: "nl2sh",
+    slug: "whatisit",
     group: "software",
     badge: "Efficient AI · ML",
-    title: "nl2sh",
+    title: "whatisit",
     description:
       "An efficient natural-language-to-shell model that runs entirely on CPU. I fine-tuned and 4-bit quantized Qwen2.5-Coder-1.5B (LoRA, GGUF Q4_K_M) into a 941 MB model with roughly 1-second latency. It scores 0.620 on the 300-task InterCode-ALFA execution benchmark, a statistically significant lift over the untuned baseline and on par with an untuned 7B model.",
     tech: ["Python", "PyTorch", "LoRA", "GGUF"],
-    links: [{ label: "GitHub", href: "https://github.com/ThorOdinson246/nl2sh", icon: "github" }],
+    image: "/images/whatisit.gif",
+    stars: 191,
+    links: [
+      { label: "GitHub", href: "https://github.com/ThorOdinson246/whatisit-nl2sh", icon: "github" },
+      { label: "Hugging Face", href: "https://huggingface.co/ThorOdinson246/nl2sh-1.5b-Q4_K_M", icon: "external" },
+    ],
   },
   {
     slug: "photo-particles",
@@ -89,6 +95,7 @@ export const projects: Project[] = [
     tech: ["JavaScript", "Canvas", "Physics", "esbuild"],
     image: "/images/photo-particles.webp",
     install: "npm install photo-particles",
+    stars: 11,
     links: [
       { label: "npm", href: "https://www.npmjs.com/package/photo-particles", icon: "npm" },
       { label: "GitHub", href: "https://github.com/ThorOdinson246/photo-particles", icon: "github" },

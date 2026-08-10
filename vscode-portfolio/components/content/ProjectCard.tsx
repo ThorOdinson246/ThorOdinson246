@@ -1,8 +1,47 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Project } from "@/lib/content/projects";
 import { useEditorStore } from "@/lib/store";
+
+// Shows a repo's GitHub star count. Starts from the hardcoded fallback, then
+// updates live from the public GitHub API (unauthenticated, no token). If the
+// request fails or is rate-limited, the fallback stays.
+function GitHubStars({ repo, initial }: { repo: string; initial: number }) {
+  const [stars, setStars] = useState(initial);
+  useEffect(() => {
+    let alive = true;
+    fetch(`https://api.github.com/repos/${repo}`, { headers: { Accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d && typeof d.stargazers_count === "number") setStars(d.stargazers_count);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [repo]);
+  return (
+    <a
+      href={`https://github.com/${repo}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`${stars.toLocaleString()} stars on GitHub`}
+      className="sketch-chip inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-black/30 px-2 py-0.5 text-[12px] font-medium text-text-muted transition-colors hover:border-accent-focus hover:text-accent-link"
+    >
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="#e3b341" aria-hidden="true">
+        <path d="M8 .25l2.06 4.17 4.6.67-3.33 3.24.79 4.58L8 10.92l-4.12 2.17.79-4.58L1.34 5.09l4.6-.67L8 .25z" />
+      </svg>
+      {stars.toLocaleString()}
+    </a>
+  );
+}
+
+function repoFromLinks(links: Project["links"]): string | null {
+  const href = links.find((l) => l.icon === "github" || /github\.com\//.test(l.href))?.href;
+  if (!href) return null;
+  return href.replace(/^https?:\/\/github\.com\//, "").replace(/\/+$/, "");
+}
 
 function InstallLine({ cmd }: { cmd: string }) {
   const [copied, setCopied] = useState(false);
@@ -59,6 +98,7 @@ function LinkIcon({ kind }: { kind: Project["links"][number]["icon"] }) {
 
 export function ProjectCard({ project }: { project: Project }) {
   const openFile = useEditorStore((s) => s.openFile);
+  const repo = repoFromLinks(project.links);
 
   return (
     <article
@@ -83,7 +123,10 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-[15px] font-semibold text-text-body">{project.title}</h3>
+        <div className="flex items-center gap-2">
+          <h3 className="text-[15px] font-semibold text-text-body">{project.title}</h3>
+          {repo && project.stars != null && <GitHubStars repo={repo} initial={project.stars} />}
+        </div>
         <p className="mt-2 flex-1 text-[13px] leading-relaxed text-text-muted">{project.description}</p>
 
         {project.install && <InstallLine cmd={project.install} />}
