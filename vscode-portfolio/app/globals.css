@@ -343,3 +343,10 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #6e768199;
 }
+
+/* Drawings are photos of real paper. Sepia turns the pencil to warm ink, and
+   multiply drops the photo's white so the sketchbook's own paper shows through. */
+.sketch-drawing {
+  filter: grayscale(1) brightness(1.08) contrast(1.15) sepia(0.45);
+  mix-blend-mode: multiply;
+}

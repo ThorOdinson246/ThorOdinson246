@@ -48,14 +48,14 @@ export function SketchWall() {
                 onClick={() => !broken && setZoom(i)}
                 className="relative block w-full overflow-hidden rounded-[8px]"
                 style={{ cursor: broken ? "default" : "zoom-in" }}
-                aria-label={`View ${s.caption}`}
+                aria-label={`View ${s.alt}`}
               >
                 <PencilBox radius={8} strokeWidth={1.2} />
                 {!broken ? (
                   <img
                     src={s.file}
-                    alt={s.caption}
-                    className="w-full object-cover"
+                    alt={s.alt}
+                    className="sketch-drawing w-full object-cover"
                     onError={() => setErrored((e) => ({ ...e, [i]: true }))}
                   />
                 ) : (
@@ -73,9 +73,6 @@ export function SketchWall() {
                   </div>
                 )}
               </button>
-              <figcaption className="mt-2 text-center text-[18px]" style={{ fontFamily: HAND }}>
-                {s.caption}
-              </figcaption>
             </figure>
           );
         })}
@@ -88,10 +85,7 @@ export function SketchWall() {
         >
           <figure className="relative max-h-full max-w-3xl rounded-[16px] bg-[#fbf6e6] p-4" onClick={(e) => e.stopPropagation()}>
             <PencilBox radius={16} />
-            <img src={sketches[zoom].file} alt={sketches[zoom].caption} className="max-h-[70vh] w-auto rounded-[8px]" />
-            <figcaption className="mt-3 text-center text-[20px]" style={{ color: INK, fontFamily: HAND }}>
-              {sketches[zoom].caption}
-            </figcaption>
+            <img src={sketches[zoom].file} alt={sketches[zoom].alt} className="sketch-drawing max-h-[80vh] w-auto rounded-[8px]" />
           </figure>
         </div>
       )}
