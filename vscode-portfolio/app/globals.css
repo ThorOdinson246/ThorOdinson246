@@ -104,7 +104,8 @@ body {
 
 /* ---- Hyprland desktop: values come from my real configs ---- */
 .hypr-desktop > :not(.flex-1),
-.hypr-desktop .desk-widget {
+.hypr-desktop .desk-widget,
+.wallpaper-credit {
   font-family: var(--font-jetbrains), var(--font-mono);
 }
 /* border_size 2, rounding 8, active border 58d0ff -> 1f6feb at 45deg */
@@ -154,7 +155,7 @@ body {
 :root[data-sketch] .desk-widget * {
   color: #3a2f10 !important;
 }
-:root[data-sketch] .desk-workspace[aria-current],
+:root[data-sketch] .desk-workspace-active,
 :root[data-sketch] .desk-fill {
   background: rgba(58, 47, 16, 0.22) !important;
 }

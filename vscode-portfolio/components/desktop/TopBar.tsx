@@ -8,8 +8,6 @@ import { useMusic } from "@/lib/audio";
 import type { MdiName } from "@/lib/mdi";
 import { Icon } from "./Icon";
 
-export type Workspace = 1 | 2 | 3;
-
 const iconButton = "flex h-full items-center px-[9px] transition-colors hover:text-[#58d0ff]";
 
 // The readings are for show, but they move like the real bar does.
@@ -57,17 +55,14 @@ function Stat({ icon, children, className }: { icon: MdiName; children: React.Re
 }
 
 export function TopBar({
-  workspace,
-  onWorkspace,
+  onOpen,
   onLauncher,
   onPower,
 }: {
-  workspace: Workspace;
-  onWorkspace: (w: Workspace) => void;
+  onOpen: () => void;
   onLauncher: () => void;
   onPower: () => void;
 }) {
-  const openFile = useEditorStore((s) => s.openFile);
   const toggleTerminal = useEditorStore((s) => s.toggleTerminal);
   const { musicOn, toggle: toggleMusic } = useMusic();
   const [awake, setAwake] = useState(false);
@@ -85,52 +80,42 @@ export function TopBar({
         >
           <Icon name="hammer" size={20} />
         </button>
-        {([1, 2, 3] as const).map((w) => (
-          <button
-            key={w}
-            onClick={() => onWorkspace(w)}
-            aria-label={`Workspace ${w}`}
-            aria-current={w === workspace ? "true" : undefined}
-            className={clsx(
-              "desk-workspace mx-[3px] rounded px-2.5 py-1 leading-tight transition-colors",
-              w === workspace
-                ? "bg-[#58d0ff] font-bold text-[#010409]"
-                : "font-semibold text-[#6e7681] hover:bg-[#161b22] hover:text-[#c9d1d9]"
-            )}
-          >
-            {w}
+        {/* Workspace indicator only: always on 1. */}
+        <div className="flex" aria-hidden="true">
+          {[1, 2, 3].map((w) => (
+            <span
+              key={w}
+              className={clsx(
+                "mx-[3px] select-none rounded px-2.5 py-1 leading-tight",
+                w === 1 ? "desk-workspace-active bg-[#58d0ff] font-bold text-[#010409]" : "font-semibold text-[#6e7681]"
+              )}
+            >
+              {w}
+            </span>
+          ))}
+        </div>
+        <div className="ml-1 flex h-full items-center">
+          <button onClick={onOpen} title="VS Code: portfolio" aria-label="Open portfolio" className={iconButton}>
+            <Icon name="vscode" />
           </button>
-        ))}
-        <div className="ml-1 hidden h-full items-center sm:flex">
           <a
             href={identity.github}
             target="_blank"
             rel="noopener noreferrer"
             title="Browser: GitHub"
             aria-label="Open GitHub"
-            className={iconButton}
+            className={clsx(iconButton, "max-sm:hidden")}
           >
             <Icon name="browser" />
           </a>
           <button
             onClick={() => {
-              openFile("projects");
-              onWorkspace(1);
-            }}
-            title="Files: projects"
-            aria-label="Open projects"
-            className={iconButton}
-          >
-            <Icon name="folder" />
-          </button>
-          <button
-            onClick={() => {
               toggleTerminal(true);
-              onWorkspace(1);
+              onOpen();
             }}
             title="Terminal"
             aria-label="Open terminal"
-            className={iconButton}
+            className={clsx(iconButton, "max-sm:hidden")}
           >
             <Icon name="console" />
           </button>
