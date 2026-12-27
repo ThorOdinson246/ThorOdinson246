@@ -23,6 +23,19 @@ function ContactLink({ href, children }: { href: string; children: React.ReactNo
   );
 }
 
+// Bolds my own name wherever it appears in an author list.
+function Citation({ text }: { text: string }) {
+  return text.split(/(M\. Poudel\*?)/).map((part, i) =>
+    part.startsWith("M. Poudel") ? (
+      <strong key={i} className="font-semibold text-text-body">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
 const resumeSlugs = ["whatisit", "aes-key-recovery", "benefitflow", "photo-particles", "whatwasit"];
 const resumeProjects = resumeSlugs.flatMap((slug) => allProjects.filter((p) => p.slug === slug));
 
@@ -117,7 +130,7 @@ export function Resume() {
             <span className="mb-1.5 inline-block rounded-full border border-accent-focus/40 bg-accent-focus/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-accent-link">
               {p.status}
             </span>
-            <p className="text-[13px] leading-relaxed text-text-muted">{p.citation}</p>
+            <p className="text-[13px] leading-relaxed text-text-muted"><Citation text={p.citation} /></p>
             {p.links.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-3">
                 {p.links.map((l) => (
