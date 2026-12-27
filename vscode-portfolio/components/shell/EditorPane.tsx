@@ -7,6 +7,7 @@ import { Readme } from "../content/Readme";
 import { Config } from "../content/Config";
 import { About } from "../content/About";
 import { Skills } from "../content/Skills";
+import { Research } from "../content/Research";
 import { Projects } from "../content/Projects";
 import { OpenSource } from "../content/OpenSource";
 import { Resume } from "../content/Resume";
@@ -36,6 +37,8 @@ function renderComponentKey(key: string) {
       return <About />;
     case "skills":
       return <Skills />;
+    case "research":
+      return <Research />;
     case "projects":
       return <Projects />;
     case "open-source":

@@ -94,7 +94,7 @@ export function Launcher({ onClose, onOpen, onLock }: { onClose: () => void; onO
     const all: MenuItem[] = [
       file("Home", "home", "account"),
       file("Projects", "projects", "folder"),
-      file("AES Key Recovery", "aes-key-recovery", "lock", "Research"),
+      file("Research", "research", "search"),
       file("Résumé", "resume", "clipboard"),
       file("Open Source", "open-source", "hammer"),
       file("Contact", "contact", "account"),

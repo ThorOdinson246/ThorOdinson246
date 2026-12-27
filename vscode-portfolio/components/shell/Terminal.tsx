@@ -17,6 +17,7 @@ const openAliases: Record<string, string> = {
   home: "home",
   about: "about",
   skills: "skills",
+  research: "research",
   projects: "projects",
   contact: "contact",
   readme: "readme",

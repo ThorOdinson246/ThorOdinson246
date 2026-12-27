@@ -25,6 +25,7 @@ export const files: FileEntry[] = [
   { id: "skills", name: "skills.json", folder: "about", icon: "json", language: "JSON", contentType: "native", componentKey: "skills" },
 
   { id: "projects", name: "projects.tsx", folder: "projects", icon: "react_ts", language: "TypeScript React", contentType: "native", componentKey: "projects" },
+  { id: "research", name: "research.tsx", folder: "projects/research", icon: "react_ts", language: "TypeScript React", contentType: "native", componentKey: "research" },
   { id: "aes-key-recovery", name: "aes-key-recovery.tsx", folder: "projects/research", icon: "react_ts", language: "TypeScript React", contentType: "native", componentKey: "research:aes" },
   { id: "sediment-flux", name: "sediment-flux-koshi.tsx", folder: "projects/research", icon: "react_ts", language: "TypeScript React", contentType: "native", componentKey: "research:sediment" },
 
@@ -54,7 +55,7 @@ export const fileTree: FolderNode = {
         {
           id: "projects/research",
           name: "research",
-          children: ["aes-key-recovery", "sediment-flux"],
+          children: ["research", "aes-key-recovery", "sediment-flux"],
         },
       ],
     },

@@ -30,8 +30,8 @@ export function ResearchFocus() {
           </article>
         ))}
       </div>
-      <button onClick={() => openFile("resume")} className={`mt-5 ${linkClass}`} data-reveal>
-        See all publications
+      <button onClick={() => openFile("research")} className={`mt-5 ${linkClass}`} data-reveal>
+        See all research
       </button>
     </>
   );

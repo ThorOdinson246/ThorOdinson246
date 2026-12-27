@@ -30,7 +30,7 @@ const SWATCHES = ["#0d1117", "#30363d", "#8b949e", "#c9d1d9", "#58d0ff", "#58a6f
 const LINKS: [string, string][] = [
   ["home", "home"],
   ["projects", "projects"],
-  ["research", "aes-key-recovery"],
+  ["research", "research"],
   ["resume", "resume"],
   ["contact", "contact"],
 ];

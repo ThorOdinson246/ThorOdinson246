@@ -39,6 +39,13 @@ export const routes: RouteDef[] = [
       "The languages, ML/AI, web, and cloud tools Mukesh Poudel works with, from PyTorch and LangChain to Next.js and Rust.",
   },
   {
+    tab: "research",
+    path: "/research/",
+    title: "Research",
+    description:
+      "Research by Mukesh Poudel: small language models, computer vision for microscopy, side-channel analysis, and remote sensing.",
+  },
+  {
     tab: "projects",
     path: "/projects/",
     title: "Projects",
