@@ -1,110 +1,196 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import clsx from "clsx";
 import { useEditorStore } from "@/lib/store";
+import { identity } from "@/lib/content/identity";
 import { useMusic } from "@/lib/audio";
+import type { MdiName } from "@/lib/mdi";
+import { Icon } from "./Icon";
 
-function WifiGlyph() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-      <path d="M2 8.5C5 5.5 8.3 4 12 4s7 1.5 10 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M5.5 12c1.8-1.8 4-2.7 6.5-2.7s4.7.9 6.5 2.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="12" cy="16.5" r="1.4" fill="currentColor" />
-    </svg>
-  );
-}
+export type Workspace = 1 | 2 | 3;
 
-function VolumeGlyph({ on }: { on: boolean }) {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-      <path d="M4 9v6h3.5L13 19V5L7.5 9H4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      {on ? (
-        <path d="M16 9.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      ) : (
-        <path d="M16.5 9.5l4 5M20.5 9.5l-4 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      )}
-    </svg>
-  );
-}
+const iconButton = "flex h-full items-center px-[9px] transition-colors hover:text-[#58d0ff]";
 
-function BatteryGlyph() {
-  return (
-    <svg width="24" height="14" viewBox="0 0 26 14" fill="none">
-      <rect x="1" y="2" width="20" height="10" rx="2.2" stroke="currentColor" strokeWidth="1.2" />
-      <rect x="3" y="4" width="8.5" height="6" rx="1" fill="currentColor" />
-      <rect x="22.4" y="5" width="1.8" height="4" rx="1" fill="currentColor" />
-    </svg>
-  );
-}
-
-export function TopBar() {
-  const windowState = useEditorStore((s) => s.windowState);
-  const setWindowState = useEditorStore((s) => s.setWindowState);
-  const { musicOn, toggle: toggleMusic } = useMusic();
-  const [now, setNow] = useState<Date | null>(null);
-  const [net, setNet] = useState("0 B/s");
-  const [ghz, setGhz] = useState("2.9 GHz");
-
+// The readings are for show, but they move like the real bar does.
+function useStats() {
+  const [stats, setStats] = useState({ cpu: 12, ghz: 2.4, mem: 6.9, temp: 52 });
   useEffect(() => {
-    const tick = () => {
-      setNow(new Date());
-      const kb = Math.floor(Math.random() * 900);
-      setNet(kb < 40 ? "0 B/s" : `${kb} B/s`);
-      setGhz(`${(2.3 + Math.random() * 1.2).toFixed(1)} GHz`);
-    };
-    tick();
-    const id = setInterval(tick, 4000);
+    const id = setInterval(() => {
+      const cpu = 6 + Math.floor(Math.random() * 26);
+      setStats({
+        cpu,
+        ghz: 1.8 + cpu / 24,
+        mem: 6.6 + Math.random() * 0.7,
+        temp: 47 + Math.floor(cpu / 2),
+      });
+    }, 5000);
     return () => clearInterval(id);
   }, []);
+  return stats;
+}
 
-  const clock = now
-    ? now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) +
-      "  " +
-      now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
-    : "";
+// Matches the Waybar format "{:%a %d %b   %H:%M}".
+function useClock() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    const tick = () => setNow(new Date());
+    tick();
+    const id = setInterval(tick, 5000);
+    return () => clearInterval(id);
+  }, []);
+  if (!now) return { date: "", time: "" };
+  const part = (o: Intl.DateTimeFormatOptions) => now.toLocaleDateString("en-GB", o);
+  return {
+    date: `${part({ weekday: "short" })} ${part({ day: "2-digit" })} ${part({ month: "short" })}`,
+    time: now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }),
+  };
+}
 
-  const toggleActivities = () =>
-    setWindowState(windowState === "minimized" || windowState === "closed" ? "maximized" : "minimized");
+function Stat({ icon, children, className }: { icon: MdiName; children: React.ReactNode; className?: string }) {
+  return (
+    <span className={clsx("hidden items-center gap-2 whitespace-nowrap px-[5px] tabular-nums xl:flex", className)}>
+      <Icon name={icon} size={15} />
+      {children}
+    </span>
+  );
+}
+
+export function TopBar({
+  workspace,
+  onWorkspace,
+  onLauncher,
+  onPower,
+}: {
+  workspace: Workspace;
+  onWorkspace: (w: Workspace) => void;
+  onLauncher: () => void;
+  onPower: () => void;
+}) {
+  const openFile = useEditorStore((s) => s.openFile);
+  const toggleTerminal = useEditorStore((s) => s.toggleTerminal);
+  const { musicOn, toggle: toggleMusic } = useMusic();
+  const [awake, setAwake] = useState(false);
+  const { cpu, ghz, mem, temp } = useStats();
+  const { date, time } = useClock();
 
   return (
-    <div
-      className="desk-topbar flex h-7 shrink-0 items-center justify-between bg-[#1b1b1b] px-2 text-[12.5px] font-medium text-white/85"
-      style={{ fontFamily: "var(--font-ubuntu), system-ui, sans-serif" }}
-    >
-      <div className="flex items-center gap-1">
-        <button onClick={toggleActivities} className="rounded px-2 py-0.5 hover:bg-white/10">
-          Activities
+    <div className="desk-topbar relative z-30 flex h-11 shrink-0 items-center justify-between border-b border-[#30363d] bg-[#0d1117] text-[13px] text-[#c9d1d9]">
+      <div className="flex h-full items-center">
+        <button
+          onClick={onLauncher}
+          title="Applications (Ctrl+Space)"
+          aria-label="Applications"
+          className="flex h-full items-center pl-4 pr-3.5 text-[#58d0ff] transition-colors hover:text-white"
+        >
+          <Icon name="hammer" size={20} />
         </button>
-        <span className="hidden px-2 text-white/70 sm:inline">Portfolio</span>
+        {([1, 2, 3] as const).map((w) => (
+          <button
+            key={w}
+            onClick={() => onWorkspace(w)}
+            aria-label={`Workspace ${w}`}
+            aria-current={w === workspace ? "true" : undefined}
+            className={clsx(
+              "desk-workspace mx-[3px] rounded px-2.5 py-1 leading-tight transition-colors",
+              w === workspace
+                ? "bg-[#58d0ff] font-bold text-[#010409]"
+                : "font-semibold text-[#6e7681] hover:bg-[#161b22] hover:text-[#c9d1d9]"
+            )}
+          >
+            {w}
+          </button>
+        ))}
+        <div className="ml-1 hidden h-full items-center sm:flex">
+          <a
+            href={identity.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Browser: GitHub"
+            aria-label="Open GitHub"
+            className={iconButton}
+          >
+            <Icon name="browser" />
+          </a>
+          <button
+            onClick={() => {
+              openFile("projects");
+              onWorkspace(1);
+            }}
+            title="Files: projects"
+            aria-label="Open projects"
+            className={iconButton}
+          >
+            <Icon name="folder" />
+          </button>
+          <button
+            onClick={() => {
+              toggleTerminal(true);
+              onWorkspace(1);
+            }}
+            title="Terminal"
+            aria-label="Open terminal"
+            className={iconButton}
+          >
+            <Icon name="console" />
+          </button>
+        </div>
       </div>
 
-      <button onClick={() => setWindowState("maximized")} className="rounded px-2 py-0.5 tabular-nums hover:bg-white/10">
-        {clock}
-      </button>
+      <div className="flex items-center gap-2.5 whitespace-nowrap font-semibold tabular-nums md:absolute md:left-1/2 md:-translate-x-1/2">
+        <Icon name="clock" size={15} className="hidden sm:block" />
+        <span className="hidden sm:inline">{date}</span>
+        <span>{time}</span>
+      </div>
 
-      <div className="flex items-center gap-2.5 text-white/80">
-        <span className="hidden items-center gap-1 tabular-nums md:flex">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
-            <path d="M8 2v4l3 1.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-            <path d="M2 8l2-2M14 8l-2-2M2 8l2 2M14 8l-2 2" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-          </svg>
-          {net}
-        </span>
-        <span className="hidden tabular-nums lg:inline">{ghz}</span>
-        <span className="hidden tabular-nums lg:inline">60°C</span>
-        <span className="hidden tabular-nums lg:inline">6.9 GB</span>
-        <WifiGlyph />
+      <div className="flex h-full items-center">
+        <Stat icon="cpu">
+          {cpu}% {ghz.toFixed(1)}GHz
+        </Stat>
+        <Stat icon="memory">{mem.toFixed(1)}/15.3GB</Stat>
+        <Stat icon="thermometer" className="mr-2.5">
+          {temp}°C
+        </Stat>
+        {(["wifi", "clipboard", "cloud", "bluetooth"] as const).map((n) => (
+          <span key={n} className={clsx("hidden px-[9px] lg:block", n === "cloud" && "text-[#58d0ff]")}>
+            <Icon name={n} />
+          </span>
+        ))}
         <button
           onClick={toggleMusic}
           title={musicOn ? "Lo-fi: on (click to mute)" : "Lo-fi coding music: click to play"}
-          className={musicOn ? "text-accent-link" : "hover:text-white"}
+          aria-label={musicOn ? "Mute music" : "Play music"}
+          className={iconButton}
         >
-          <VolumeGlyph on={musicOn} />
+          <Icon name={musicOn ? "volume" : "volumeMute"} />
         </button>
-        <span className="flex items-center gap-1">
-          <BatteryGlyph />
-          <span className="tabular-nums">46%</span>
+        <span className="mr-1 hidden h-1.5 w-[58px] overflow-hidden rounded bg-[#161b22] md:block">
+          <span
+            className="desk-fill block h-full rounded bg-[#58d0ff] transition-[width] duration-300"
+            style={{ width: musicOn ? "62%" : "0%" }}
+          />
         </span>
+        <span className="ml-2 hidden items-center gap-1.5 px-[5px] tabular-nums sm:flex">
+          <Icon name="battery" size={16} />
+          76%
+        </span>
+        <button
+          onClick={() => setAwake((a) => !a)}
+          title={awake ? "Staying awake" : "Normal (locks when idle)"}
+          aria-label="Stay awake"
+          aria-pressed={awake}
+          className={clsx(iconButton, "hidden md:flex", awake && "text-[#d29922]")}
+        >
+          <Icon name={awake ? "coffee" : "coffeeOutline"} />
+        </button>
+        <button
+          onClick={onPower}
+          title="Power menu"
+          aria-label="Power menu"
+          className="flex h-full items-center pl-[9px] pr-3.5 transition-colors hover:text-[#ec8e2c]"
+        >
+          <Icon name="power" />
+        </button>
       </div>
     </div>
   );

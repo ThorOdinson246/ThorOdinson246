@@ -342,7 +342,7 @@ function Neofetch() {
     ["Host", "Portfolio (web)"],
     ["Shell", "zsh"],
     ["Editor", "VS Code"],
-    ["DE", "Portfolio.app"],
+    ["WM", "Hyprland"],
     ["Languages", "Python, C++, JavaScript, Dart"],
     ["Focus", identity.focus],
     ["Contact", identity.email],

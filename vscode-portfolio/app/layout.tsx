@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Ubuntu, Kalam, Caveat } from "next/font/google";
+import { JetBrains_Mono, Kalam, Caveat } from "next/font/google";
 import "./globals.css";
 import { ThemeManager } from "@/components/ThemeManager";
 
-const ubuntu = Ubuntu({
+// The font my real desktop uses everywhere (Waybar, kitty, menus, lock screen).
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-ubuntu",
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-jetbrains",
 });
 
 // Pencil handwriting for the sketchbook easter egg: Kalam for readable body/UI,
@@ -83,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full antialiased ${ubuntu.variable} ${kalam.variable} ${caveat.variable}`}>
+    <html lang="en" className={`h-full antialiased ${jetbrains.variable} ${kalam.variable} ${caveat.variable}`}>
       <body className="h-full">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ThemeManager />

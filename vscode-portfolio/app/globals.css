@@ -102,31 +102,67 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Sketch-mode theming for the desktop behind the window: the GNOME bar, the
-   desktop icons, and the widget all go paper + graphite. */
+/* ---- Hyprland desktop: values come from my real configs ---- */
+.hypr-desktop > :not(.flex-1),
+.hypr-desktop .desk-widget {
+  font-family: var(--font-jetbrains), var(--font-mono);
+}
+/* border_size 2, rounding 8, active border 58d0ff -> 1f6feb at 45deg */
+.hypr-window {
+  padding: 2px;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #58d0ff, #1f6feb);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+.hypr-window-body {
+  border-radius: 8px;
+}
+.hypr-lock-bg {
+  background: #000 url(/images/wallpaper.webp) center / cover no-repeat;
+  filter: blur(6px) brightness(0.5);
+  transform: scale(1.03);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk-widget,
+  .desk-menu {
+    animation: hypr-pop 220ms cubic-bezier(0.05, 0.9, 0.1, 1.05);
+  }
+  .kitty-cursor {
+    animation: kitty-blink 1.1s steps(1) infinite;
+  }
+}
+@keyframes hypr-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes kitty-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Sketch-mode theming for the desktop behind the window: the bar and the
+   terminal go paper + graphite. */
 :root[data-sketch] .desk-topbar {
   background: #e6dabb !important;
-  color: #3a2f10 !important;
-  border-bottom: 1px solid rgba(58, 47, 16, 0.18);
+  border-color: rgba(58, 47, 16, 0.18) !important;
 }
-:root[data-sketch] .desk-topbar * {
-  color: #3a2f10 !important;
-}
-:root[data-sketch] .desk-tile {
-  background: #f4ecd8 !important;
-  border-color: rgba(58, 47, 16, 0.3) !important;
-  color: #3a2f10 !important;
-}
-:root[data-sketch] .desk-tile-label {
-  color: #3a2f10 !important;
-  text-shadow: none !important;
-}
-:root[data-sketch] .desk-widget,
+:root[data-sketch] .desk-topbar,
+:root[data-sketch] .desk-topbar *,
 :root[data-sketch] .desk-widget * {
-  color: #4a4034 !important;
+  color: #3a2f10 !important;
 }
-:root[data-sketch] .desk-widget .desk-cpu-bar {
-  background: rgba(58, 47, 16, 0.45) !important;
+:root[data-sketch] .desk-workspace[aria-current],
+:root[data-sketch] .desk-fill {
+  background: rgba(58, 47, 16, 0.22) !important;
+}
+:root[data-sketch] .hypr-window {
+  background: rgba(58, 47, 16, 0.45);
+}
+:root[data-sketch] .desk-widget .hypr-window-body {
+  background: #f4ecd8 !important;
 }
 
 /* Chips/buttons on dark overlays (bg-black/*) keep dark, unreadable text under the
