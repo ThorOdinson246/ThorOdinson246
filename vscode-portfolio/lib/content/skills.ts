@@ -4,23 +4,16 @@ export const skillGroups = [
     items: ["Python", "C++", "TypeScript", "JavaScript", "SQL", "Rust", "Dart", "Bash"],
   },
   {
-    category: "ML, Deep Learning & CV",
-    items: [
-      "PyTorch",
-      "TensorFlow",
-      "Hugging Face",
-      "Scikit-Learn",
-      "XGBoost",
-      "U-Net",
-      "YOLO",
-      "Vision Transformers",
-      "Super-Resolution",
-      "OpenCV",
-    ],
+    category: "ML & Deep Learning",
+    items: ["PyTorch", "TensorFlow", "Hugging Face", "Scikit-Learn", "XGBoost"],
   },
   {
-    category: "LLMs & Agents",
-    items: ["LangChain", "LlamaIndex", "Ollama"],
+    category: "Efficient AI & LLMs",
+    items: ["LoRA Fine-Tuning", "Quantization", "llama.cpp / GGUF", "ONNX Runtime", "LangChain", "LlamaIndex", "Ollama"],
+  },
+  {
+    category: "Computer Vision",
+    items: ["Segmentation (U-Net)", "Super-Resolution", "Detection (YOLO, DETR)", "Vision Transformers", "OpenCV"],
   },
   {
     category: "Cloud & Infra",
@@ -35,12 +28,8 @@ export const skillGroups = [
     items: ["React.js", "Next.js", "Node.js", "Flutter", "Tailwind"],
   },
   {
-    category: "Geospatial",
-    items: ["Google Earth Engine", "Sentinel-2", "ArcGIS", "QGIS", "Leaflet"],
-  },
-  {
     category: "Data & Tools",
-    items: ["Pandas", "NumPy", "Matplotlib", "Plotly", "Linux", "LaTeX"],
+    items: ["Pandas", "NumPy", "Matplotlib", "Plotly", "Linux", "LaTeX", "Google Earth Engine", "ArcGIS"],
   },
   {
     category: "Also",
