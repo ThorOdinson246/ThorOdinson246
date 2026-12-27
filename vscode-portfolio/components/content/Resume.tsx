@@ -23,7 +23,7 @@ function ContactLink({ href, children }: { href: string; children: React.ReactNo
   );
 }
 
-const resumeProjects = [...softwareProjects.slice(0, 4), ...researchProjects.slice(0, 2)];
+const resumeProjects = [...researchProjects.slice(0, 2), ...softwareProjects.slice(0, 3)];
 
 export function Resume() {
   const ref = useReveal();

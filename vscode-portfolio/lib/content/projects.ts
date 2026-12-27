@@ -23,6 +23,21 @@ export interface Project {
 export const projects: Project[] = [
   // ---- Research & ML ----
   {
+    slug: "whatisit",
+    group: "research",
+    badge: "Efficient AI · ML",
+    title: "whatisit",
+    description:
+      "A small language model that turns plain English into shell commands, entirely on CPU. I built a 125,770-example dataset, then fine-tuned and 4-bit quantized Qwen2.5-Coder-1.5B down to 941 MB at about one second per command. It scores 62.0% on the 300-task InterCode-ALFA benchmark, up from 54.0% untuned. Over 150K downloads on Hugging Face, and the starting point for my honors thesis.",
+    tech: ["Python", "PyTorch", "LoRA", "GGUF"],
+    image: "/images/whatisit.gif",
+    stars: 657,
+    links: [
+      { label: "GitHub", href: "https://github.com/ThorOdinson246/whatisit-nl2sh", icon: "github" },
+      { label: "Hugging Face", href: "https://huggingface.co/ThorOdinson246/nl2sh-1.5b-Q4_K_M", icon: "external" },
+    ],
+  },
+  {
     slug: "aes-key-recovery",
     group: "research",
     badge: "Research",
@@ -33,6 +48,17 @@ export const projects: Project[] = [
     image: "/images/mldl-sca.png",
     links: [{ label: "View On arXiv", href: "https://arxiv.org/abs/2508.11817", icon: "paper" }],
     pageTabId: "aes-key-recovery",
+  },
+  {
+    slug: "unet-water-segmentation",
+    group: "research",
+    badge: "Computer Vision",
+    title: "Satellite Water-Body Segmentation with U-Net",
+    description:
+      "A U-Net model in PyTorch that segments water bodies from multispectral satellite imagery, producing accurate masks from noisy real-world scenes.",
+    tech: ["Python", "PyTorch", "U-Net", "Computer Vision"],
+    image: "/images/unet-segmentation.png",
+    links: [{ label: "View on GitHub", href: "https://github.com/ThorOdinson246/UNet-Water-Segmentation", icon: "github" }],
   },
   {
     slug: "sediment-flux-koshi",
@@ -46,17 +72,6 @@ export const projects: Project[] = [
     links: [],
     pageTabId: "sediment-flux",
   },
-  {
-    slug: "unet-water-segmentation",
-    group: "research",
-    badge: "Computer Vision",
-    title: "Satellite Water-Body Segmentation with U-Net",
-    description:
-      "A U-Net model in PyTorch that segments water bodies from multispectral satellite imagery, producing accurate masks from noisy real-world scenes.",
-    tech: ["Python", "PyTorch", "U-Net", "Computer Vision"],
-    image: "/images/unet-segmentation.png",
-    links: [{ label: "View on GitHub", href: "https://github.com/ThorOdinson246/UNet-Water-Segmentation", icon: "github" }],
-  },
 
   // ---- Software & Tools ----
   {
@@ -65,25 +80,10 @@ export const projects: Project[] = [
     badge: "Startup · Co-Founder",
     title: "BenefitFlow",
     description:
-      "A platform that automates the federal benefits lifecycle, screening, enrollment, and renewal, so people don't lose SNAP, Medicaid, and Medicare to processing errors and missed deadlines, and states cut the error rates that trigger federal penalties. A startup I co-founded; winner of USM's Golden Idea Pitch and Checkpoint programs.",
+      "A platform that automates the federal benefits lifecycle, screening, enrollment, and renewal, so people don't lose SNAP, Medicaid, and Medicare to processing errors and missed deadlines, and states cut the error rates that trigger federal penalties. A startup I co-founded; 3rd place in USM's Golden Idea Pitch Competition and a Checkpoint Pitch Program award.",
     tech: ["Next.js", "TypeScript", "Machine Learning", "HIPAA"],
     image: "/images/benefitflow.png",
     links: [{ label: "Visit benefitflow.us", href: "https://www.benefitflow.us", icon: "external" }],
-  },
-  {
-    slug: "whatisit",
-    group: "software",
-    badge: "Efficient AI · ML",
-    title: "whatisit",
-    description:
-      "An efficient natural-language-to-shell model that runs entirely on CPU. I fine-tuned and 4-bit quantized Qwen2.5-Coder-1.5B (LoRA, GGUF Q4_K_M) into a 941 MB model with roughly 1-second latency. It scores 0.620 on the 300-task InterCode-ALFA execution benchmark, a statistically significant lift over the untuned baseline and on par with an untuned 7B model.",
-    tech: ["Python", "PyTorch", "LoRA", "GGUF"],
-    image: "/images/whatisit.gif",
-    stars: 191,
-    links: [
-      { label: "GitHub", href: "https://github.com/ThorOdinson246/whatisit-nl2sh", icon: "github" },
-      { label: "Hugging Face", href: "https://huggingface.co/ThorOdinson246/nl2sh-1.5b-Q4_K_M", icon: "external" },
-    ],
   },
   {
     slug: "photo-particles",
@@ -95,7 +95,7 @@ export const projects: Project[] = [
     tech: ["JavaScript", "Canvas", "Physics", "esbuild"],
     image: "/images/photo-particles.webp",
     install: "npm install photo-particles",
-    stars: 11,
+    stars: 12,
     links: [
       { label: "npm", href: "https://www.npmjs.com/package/photo-particles", icon: "npm" },
       { label: "GitHub", href: "https://github.com/ThorOdinson246/photo-particles", icon: "github" },
@@ -119,9 +119,9 @@ export const projects: Project[] = [
     badge: "Full Stack",
     title: "CrisisLens",
     description:
-      "An independent platform that documents and geo-tags crisis incidents, from conflicts to infrastructure damage, using satellite imagery and open-source intelligence. Built on Next.js with a Leaflet map and a time-slider over a multi-year conflict dataset.",
+      "An independent platform that documents conflict damage around the world, pairing before-and-after satellite imagery with open-source reports. Incidents are searchable by conflict, damage level, and target type, on a map with a multi-year timeline.",
     tech: ["Next.js", "React.js", "TypeScript", "Leaflet"],
-    image: "/images/crisislens.png",
+    image: "/images/crisislens.webp",
     links: [{ label: "View Project", href: "https://crisislens.mukeshpoudel.com.np", icon: "external" }],
   },
   {
@@ -136,15 +136,15 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", href: "https://github.com/ThorOdinson246/xtmonctl", icon: "github" }],
   },
   {
-    slug: "hub-city-transit-v2",
+    slug: "hub-city-transit",
     group: "software",
-    badge: "Full Stack",
-    title: "Hub City Transit v2",
+    badge: "Mobile · Flutter",
+    title: "Hub City Transit",
     description:
-      "A real-time bus-tracking platform that pairs an ArcGIS Feature Layer REST API with the Google Maps API for live, traffic-aware ETA calculations. A full rebuild of the city's transit tracker.",
-    tech: ["Flask", "Google Maps API", "Docker", "Cloud Run", "ArcPy"],
-    image: "/images/hubcityv2.png",
-    links: [{ label: "View on GitHub", href: "https://github.com/ThorOdinson246/hubcitytransitv2", icon: "github" }],
+      "An independent Android and iOS alternative to Hattiesburg's bus tracker, with live arrival estimates and trip planning. A real-time engine snaps GPS positions to stops, adjusts the schedule as buses run early or late, and picks the best stop to board.",
+    tech: ["Flutter", "Dart", "Riverpod", "ArcGIS REST API"],
+    image: "/images/hubcitytransit.webp",
+    links: [{ label: "View on GitHub", href: "https://github.com/ThorOdinson246/Hub-City-Transit", icon: "github" }],
   },
   {
     slug: "delagent",
