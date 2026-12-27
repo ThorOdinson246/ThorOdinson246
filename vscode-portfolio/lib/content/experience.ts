@@ -15,7 +15,7 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    role: "Honors Thesis Researcher",
+    role: "Undergraduate Research Assistant",
     org: "Cyber Innovations Lab, University of Southern Mississippi",
     location: "Hattiesburg, MS",
     period: "Aug 2026 – Present",

@@ -23,21 +23,6 @@ export interface Project {
 export const projects: Project[] = [
   // ---- Research & ML ----
   {
-    slug: "whatisit",
-    group: "research",
-    badge: "Efficient AI · ML",
-    title: "whatisit",
-    description:
-      "A small language model that turns plain English into shell commands, entirely on CPU. I built a 125,770-example dataset, then fine-tuned and 4-bit quantized Qwen2.5-Coder-1.5B down to 941 MB at about one second per command. It scores 62.0% on the 300-task InterCode-ALFA benchmark, up from 54.0% untuned. Over 150K downloads on Hugging Face, and the starting point for my honors thesis.",
-    tech: ["Python", "PyTorch", "LoRA", "GGUF"],
-    image: "/images/whatisit.gif",
-    stars: 657,
-    links: [
-      { label: "GitHub", href: "https://github.com/ThorOdinson246/whatisit-nl2sh", icon: "github" },
-      { label: "Hugging Face", href: "https://huggingface.co/ThorOdinson246/nl2sh-1.5b-Q4_K_M", icon: "external" },
-    ],
-  },
-  {
     slug: "aes-key-recovery",
     group: "research",
     badge: "Research",
@@ -48,17 +33,6 @@ export const projects: Project[] = [
     image: "/images/mldl-sca.png",
     links: [{ label: "View On arXiv", href: "https://arxiv.org/abs/2508.11817", icon: "paper" }],
     pageTabId: "aes-key-recovery",
-  },
-  {
-    slug: "unet-water-segmentation",
-    group: "research",
-    badge: "Computer Vision",
-    title: "Satellite Water-Body Segmentation with U-Net",
-    description:
-      "A U-Net model in PyTorch that segments water bodies from multispectral satellite imagery, producing accurate masks from noisy real-world scenes.",
-    tech: ["Python", "PyTorch", "U-Net", "Computer Vision"],
-    image: "/images/unet-segmentation.png",
-    links: [{ label: "View on GitHub", href: "https://github.com/ThorOdinson246/UNet-Water-Segmentation", icon: "github" }],
   },
   {
     slug: "sediment-flux-koshi",
@@ -72,6 +46,17 @@ export const projects: Project[] = [
     links: [],
     pageTabId: "sediment-flux",
   },
+  {
+    slug: "unet-water-segmentation",
+    group: "research",
+    badge: "Computer Vision",
+    title: "Satellite Water-Body Segmentation with U-Net",
+    description:
+      "A U-Net model in PyTorch that segments water bodies from multispectral satellite imagery, producing accurate masks from noisy real-world scenes.",
+    tech: ["Python", "PyTorch", "U-Net", "Computer Vision"],
+    image: "/images/unet-segmentation.png",
+    links: [{ label: "View on GitHub", href: "https://github.com/ThorOdinson246/UNet-Water-Segmentation", icon: "github" }],
+  },
 
   // ---- Software & Tools ----
   {
@@ -84,6 +69,22 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Machine Learning", "HIPAA"],
     image: "/images/benefitflow.png",
     links: [{ label: "Visit benefitflow.us", href: "https://www.benefitflow.us", icon: "external" }],
+  },
+  {
+    slug: "whatisit",
+    group: "software",
+    badge: "Efficient AI · ML",
+    title: "whatisit",
+    description:
+      "A small language model that turns plain English into shell commands, entirely on CPU. I built a 125,770-example dataset, then fine-tuned and 4-bit quantized Qwen2.5-Coder-1.5B down to 941 MB at about one second per command. It scores 62.0% on the 300-task InterCode-ALFA benchmark, up from 54.0% untuned. Over 150K downloads on Hugging Face, and the starting point for my honors thesis.",
+    tech: ["Python", "PyTorch", "LoRA", "GGUF"],
+    image: "/images/whatisit.gif",
+    install: "pip install whatisit",
+    stars: 657,
+    links: [
+      { label: "GitHub", href: "https://github.com/ThorOdinson246/whatisit-nl2sh", icon: "github" },
+      { label: "Hugging Face", href: "https://huggingface.co/ThorOdinson246/nl2sh-1.5b-Q4_K_M", icon: "external" },
+    ],
   },
   {
     slug: "photo-particles",

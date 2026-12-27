@@ -4,7 +4,7 @@ import { identity } from "@/lib/content/identity";
 import { education, publications, awards, selectedWork } from "@/lib/content/highlights";
 import { experience } from "@/lib/content/experience";
 import { skillGroups } from "@/lib/content/skills";
-import { softwareProjects, researchProjects } from "@/lib/content/projects";
+import { allProjects } from "@/lib/content/projects";
 import { useReveal } from "@/lib/useReveal";
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -23,7 +23,8 @@ function ContactLink({ href, children }: { href: string; children: React.ReactNo
   );
 }
 
-const resumeProjects = [...researchProjects.slice(0, 2), ...softwareProjects.slice(0, 3)];
+const resumeSlugs = ["whatisit", "aes-key-recovery", "benefitflow", "photo-particles", "whatwasit"];
+const resumeProjects = resumeSlugs.flatMap((slug) => allProjects.filter((p) => p.slug === slug));
 
 export function Resume() {
   const ref = useReveal();
