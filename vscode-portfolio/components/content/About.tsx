@@ -7,6 +7,7 @@ export function About() {
       <CommentLine>{"// about/about.md"}</CommentLine>
       <Heading>Intro</Heading>
       <p>{identity.intro}</p>
+      <p className="mt-4 text-accent-link">{identity.status}</p>
     </EditorSurface>
   );
 }

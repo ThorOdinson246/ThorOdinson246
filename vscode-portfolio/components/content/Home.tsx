@@ -5,6 +5,7 @@ import { skillGroups } from "@/lib/content/skills";
 import { useReveal } from "@/lib/useReveal";
 import { PhotoParticlesDemo } from "./PhotoParticlesDemo";
 import { ExperienceTimeline } from "./ExperienceTimeline";
+import { ResearchFocus } from "./ResearchFocus";
 
 const socials = [
   {
@@ -49,6 +50,7 @@ export function Home() {
             I&apos;m <span className="text-accent-link">{identity.name}</span>
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-text-muted">{identity.tagline}</p>
+          <p className="mt-4 text-[14px] font-medium text-accent-link">{identity.status}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             {socials.map((s) => (
               <a
@@ -73,6 +75,13 @@ export function Home() {
       <section className="mt-28" data-reveal>
         <h2 className="mb-4 text-sm font-semibold uppercase tracking-widest text-text-muted">Intro</h2>
         <p className="max-w-3xl text-[15px] leading-relaxed text-text-body">{identity.intro}</p>
+      </section>
+
+      <section className="mt-20">
+        <h2 className="mb-6 text-sm font-semibold uppercase tracking-widest text-text-muted" data-reveal>
+          Research
+        </h2>
+        <ResearchFocus />
       </section>
 
       <section className="mt-20">

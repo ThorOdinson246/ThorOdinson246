@@ -10,19 +10,23 @@ export interface ExperienceEntry {
   href?: string;
 }
 
-// NOTE: not strictly reverse-chronological; current roles lead, then a curated
+// NOTE: not strictly reverse-chronological; research roles lead, then a curated
 // order. Update `current` and `period` as roles change.
 
 export const experience: ExperienceEntry[] = [
   {
-    role: "Web & AI Developer",
-    org: "Center for Entrepreneurship, University of Southern Mississippi",
+    role: "Honors Thesis Researcher",
+    org: "Cyber Innovations Lab, University of Southern Mississippi",
     location: "Hattiesburg, MS",
-    period: "2026 – Present",
+    period: "Aug 2026 – Present",
     current: true,
     summary:
-      "Build and maintain the Center's web platforms and internal tools, and develop and manage AI-agent workflows that support its entrepreneurship programs.",
-    tags: ["Next.js", "AI Agents", "TypeScript"],
+      "Studying when a small, specialized language model is enough, by comparing on-device and frontier cloud LLMs on shell-command generation.",
+    points: [
+      "Built a 125,770-example dataset, then fine-tuned and 4-bit quantized a 1.5B model that runs on a CPU in about a second per command",
+      "Comparing prompting, LoRA fine-tuning, and retrieval, and analyzing where small models fail",
+    ],
+    tags: ["LLMs", "LoRA", "Quantization", "Evaluation"],
   },
   {
     role: "Undergraduate Research Assistant",
@@ -33,20 +37,10 @@ export const experience: ExperienceEntry[] = [
     summary:
       "Building ML pipelines to automatically characterize and speed up Atomic Force Microscopy imaging of block copolymers.",
     points: [
-      "Trained a custom U-Net to segment nanoscale features in AFM images, a 35% improvement over conventional image analysis",
-      "Benchmarked CNN, transformer, and GAN super-resolution models to cut AFM scan time by up to 3.7x (manuscript in preparation)",
+      "Trained an attention U-Net to segment nanoscale features in AFM images, a 35% improvement over conventional image analysis (under review at SoftwareX)",
+      "Benchmarked CNN, transformer, and GAN super-resolution models to cut AFM scan time by up to 3x (manuscript in preparation)",
     ],
     tags: ["PyTorch", "U-Net", "Super-Resolution", "HPC"],
-  },
-  {
-    role: "Web Developer",
-    org: "BIONET Project (Euro-African Biomonitoring Network)",
-    period: "Nov 2024 – Jan 2025",
-    summary:
-      "Built and deployed a TYPO3 website for a network assessing environmental exposure in populations.",
-    points: ["Developed the CMS-driven site and deployed it on Azure with Apache and MySQL"],
-    tags: ["TYPO3", "PHP", "Azure"],
-    href: "https://bionet-project.org",
   },
   {
     role: "Undergraduate Research Assistant",
@@ -61,6 +55,16 @@ export const experience: ExperienceEntry[] = [
     ],
     tags: ["PyTorch", "CNN / ResNet", "Side-Channel Analysis"],
     href: "/aeskeyrecovery/",
+  },
+  {
+    role: "Web & AI Developer",
+    org: "Center for Entrepreneurship, University of Southern Mississippi",
+    location: "Hattiesburg, MS",
+    period: "2026 – Present",
+    current: true,
+    summary:
+      "Build and maintain the Center's web platforms and internal tools, and develop and manage AI-agent workflows that support its entrepreneurship programs.",
+    tags: ["Next.js", "AI Agents", "TypeScript"],
   },
   {
     role: "Co-founder & Web Lead",
@@ -81,5 +85,15 @@ export const experience: ExperienceEntry[] = [
     points: ["Maintain the website and email systems and publish the monthly research roundup"],
     tags: ["WordPress", "PHP"],
     href: "https://nepalhealthfrontiers.org/",
+  },
+  {
+    role: "Web Developer",
+    org: "BIONET Project (Euro-African Biomonitoring Network)",
+    period: "Nov 2024 – Jan 2025",
+    summary:
+      "Built and deployed a TYPO3 website for a network assessing environmental exposure in populations.",
+    points: ["Developed the CMS-driven site and deployed it on Azure with Apache and MySQL"],
+    tags: ["TYPO3", "PHP", "Azure"],
+    href: "https://bionet-project.org",
   },
 ];

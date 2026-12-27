@@ -27,9 +27,21 @@ export const publications: Publication[] = [
     ],
   },
   {
+    status: "Under review",
+    citation:
+      "M. Poudel*, B. Lamb*, D. Struble, S. V. R. Akepati, M. N. Islam, M. M. Khan, and B. Ma, “DESYPHR: Decoding and Extracting Polymer Morphology via Segmentation and Analysis Pipeline for High-Throughput Microscopy,” SoftwareX. (* equal contribution)",
+    links: [],
+  },
+  {
     status: "In preparation",
     citation:
-      "Super-resolution and segmentation for accelerated Atomic Force Microscopy of block copolymers (Ma Lab, University of Southern Mississippi).",
+      "M. Poudel and N. Rahimi, “When Is a Small, Specialized Language Model Enough? On-Device vs. Cloud LLMs for Natural-Language-to-Shell Generation.”",
+    links: [],
+  },
+  {
+    status: "In preparation",
+    citation:
+      "M. Poudel*, B. Lamb*, K. Adhikari, S. Upreti, X. Gu, and B. Ma, “Mplify: Accelerating Microscopy Imaging of Block Copolymers via Learned Super-Resolution.” (* equal contribution)",
     links: [],
   },
 ];
