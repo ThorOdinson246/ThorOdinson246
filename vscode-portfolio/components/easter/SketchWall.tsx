@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { sketches } from "@/lib/content/sketches";
 import { PencilBox } from "./PencilBox";
 
@@ -78,7 +79,8 @@ export function SketchWall() {
         })}
       </div>
 
-      {zoom !== null && sketches[zoom] && !errored[zoom] && (
+      {/* Rendered at the window level so the scroll area doesn't clip it. */}
+      {zoom !== null && sketches[zoom] && !errored[zoom] && createPortal(
         <div
           className="fixed inset-0 z-[80] flex items-center justify-center bg-[#2b2317]/70 p-8"
           onClick={() => setZoom(null)}
@@ -87,7 +89,8 @@ export function SketchWall() {
             <PencilBox radius={16} />
             <img src={sketches[zoom].file} alt={sketches[zoom].alt} className="sketch-drawing max-h-[80vh] w-auto rounded-[8px]" />
           </figure>
-        </div>
+        </div>,
+        document.querySelector(".editor-shell-root") ?? document.body
       )}
     </>
   );
