@@ -35,90 +35,129 @@ export const researchThreads: ResearchThread[] = [
   },
 ];
 
-export interface ResearchWork {
+export interface Paper {
   title: string;
-  question: string;
+  authors?: string[]; // "*" marks equal contribution
+  venue: string;
   lab: string;
-  advisor: string;
   period: string;
-  status: string;
-  summary: string;
+  explanation: string;
   points: string[];
-  tags: string[];
   links?: { label: string; href: string }[];
   tabId?: string; // full write-up tab
 }
 
-// The four research projects from my CV, shown on the research page.
-export const researchWork: ResearchWork[] = [
+export interface PaperGroup {
+  heading: string;
+  papers: Paper[];
+}
+
+// Titles, authors, and grouping follow my CV.
+export const paperGroups: PaperGroup[] = [
   {
-    title: "On-device vs. cloud language models",
-    question: "When is a small, specialized language model enough?",
-    lab: "Cyber Innovations Lab, USM",
-    advisor: "Dr. Nick Rahimi",
-    period: "Aug 2026 – Present",
-    status: "Honors thesis · paper in preparation",
-    summary:
-      "Compares small on-device models with frontier cloud LLMs, using natural-language-to-shell generation as the case study.",
-    points: [
-      "Built a 125,770-example dataset, then fine-tuned Qwen2.5-Coder-1.5B with LoRA and quantized it to 4 bits: 941 MB, CPU only, about one second per command.",
-      "The 1.5B model scores 62.0% on the 300-task InterCode-ALFA benchmark, against 54.0% untuned and 73.0% for GPT-4o.",
-      "Now comparing prompting, fine-tuning, and retrieval over man pages, and analyzing where small models fail.",
-    ],
-    tags: ["LLMs", "LoRA", "Quantization", "Evaluation"],
-    links: [
-      { label: "Code", href: "https://github.com/ThorOdinson246/whatisit-nl2sh" },
-      { label: "Model", href: "https://huggingface.co/ThorOdinson246/nl2sh-1.5b-Q4_K_M" },
+    heading: "Published",
+    papers: [
+      {
+        title: "Machine Learning-Based AES Key Recovery via Side-Channel Analysis on the ASCAD Dataset",
+        authors: ["M. Poudel", "N. Rahimi"],
+        venue: "Software and Data Engineering (SEDE 2025), Springer CCIS, pp. 334–352",
+        lab: "Cyber Innovations Lab, USM",
+        period: "2025",
+        explanation:
+          "A chip running AES gives off faint electromagnetic signals that depend on its secret key. This paper tests how well machine learning can recover the key from those signals, even when the chip uses masking to hide them.",
+        points: [
+          "Benchmarked SVM, Random Forest, CNN, and ResNet on fixed-key and variable-key data.",
+          "Recovered the target key byte (rank 0) in 20 to 65 attack traces.",
+        ],
+        links: [
+          { label: "Springer", href: "https://link.springer.com/chapter/10.1007/978-3-032-08649-5_21" },
+          { label: "arXiv", href: "https://arxiv.org/abs/2508.11817" },
+          { label: "Code", href: "https://github.com/ThorOdinson246/AES-Key-Recovery-using-Machine-Learning" },
+        ],
+        tabId: "aes-key-recovery",
+      },
     ],
   },
   {
-    title: "Computer vision for atomic force microscopy",
-    question: "Can learned models make scientific imaging faster?",
-    lab: "Ma Research Lab",
-    advisor: "Dr. Boran Ma",
-    period: "Aug 2025 – Present",
-    status: "One paper under review at SoftwareX · one in preparation",
-    summary:
-      "Automates the analysis of block-copolymer images and shortens the slow scans needed to capture them.",
-    points: [
-      "DESYPHR: trained a U-Net with attention gates and self-attention to segment nanoscale features, a 35% improvement over conventional image analysis.",
-      "Mplify: benchmarked CNN, transformer, and GAN super-resolution models that rebuild high-resolution images from faster scans, cutting scan time by up to 3x.",
-      "Ran training and ablation studies on a SLURM-managed GPU cluster.",
+    heading: "Under review",
+    papers: [
+      {
+        title:
+          "DESYPHR: Decoding and Extracting Polymer Morphology via Segmentation and Analysis Pipeline for High-Throughput Microscopy",
+        authors: [
+          "M. Poudel*",
+          "B. Lamb*",
+          "D. Struble",
+          "S. V. R. Akepati",
+          "M. N. Islam",
+          "M. M. Khan",
+          "B. Ma",
+        ],
+        venue: "Under review at SoftwareX",
+        lab: "Ma Research Lab",
+        period: "2025 – Present",
+        explanation:
+          "Atomic force microscopes capture the nanoscale patterns that block copolymers form, but conventional image analysis struggles to measure them accurately. DESYPHR segments them with a neural network and turns the result into measurements.",
+        points: [
+          "Trained a U-Net with attention gates and self-attention to segment the features.",
+          "Improved on conventional image analysis by 35%.",
+        ],
+      },
     ],
-    tags: ["Segmentation", "Super-Resolution", "PyTorch", "HPC"],
   },
   {
-    title: "Side-channel analysis of AES-128",
-    question: "What can a model learn from hardware leakage?",
-    lab: "Cyber Innovations Lab, USM",
-    advisor: "Dr. Nick Rahimi",
-    period: "May 2025 – Aug 2025",
-    status: "Published at SEDE 2025, Springer CCIS",
-    summary: "Profiled attacks on masked AES-128 using electromagnetic traces from the ASCAD datasets.",
-    points: [
-      "Benchmarked SVM, Random Forest, CNN, and ResNet on fixed-key and variable-key data, evaluated by key rank.",
-      "Recovered the target key byte (rank 0) in 20 to 65 attack traces.",
+    heading: "In preparation",
+    papers: [
+      {
+        title:
+          "When Is a Small, Specialized Language Model Enough? On-Device vs. Cloud LLMs for Natural-Language-to-Shell Generation",
+        authors: ["M. Poudel", "N. Rahimi"],
+        venue: "Honors thesis, in preparation",
+        lab: "Cyber Innovations Lab, USM",
+        period: "2026 – Present",
+        explanation:
+          "Large cloud models are capable, but they cost money and see everything you send them. This work asks when a small model on your own machine is good enough, using plain English to shell commands as the test case.",
+        points: [
+          "Built a 125,770-example dataset, then fine-tuned and 4-bit quantized a 1.5B model to 941 MB. It runs on a CPU in about a second per command.",
+          "It scores 62.0% on the 300-task InterCode-ALFA benchmark, against 54.0% untuned and 73.0% for GPT-4o.",
+          "Now comparing prompting, fine-tuning, and retrieval, and analyzing where small models fail.",
+        ],
+        links: [
+          { label: "Code", href: "https://github.com/ThorOdinson246/whatisit-nl2sh" },
+          { label: "Model", href: "https://huggingface.co/ThorOdinson246/nl2sh-1.5b-Q4_K_M" },
+        ],
+      },
+      {
+        title: "Mplify: Accelerating Microscopy Imaging of Block Copolymers via Learned Super-Resolution",
+        authors: ["M. Poudel*", "B. Lamb*", "K. Adhikari", "S. Upreti", "X. Gu", "B. Ma"],
+        venue: "In preparation",
+        lab: "Ma Research Lab",
+        period: "2025 – Present",
+        explanation:
+          "High-resolution microscope scans are slow. Mplify takes a faster, low-resolution scan and reconstructs the high-resolution image with a learned super-resolution model.",
+        points: [
+          "Fine-tuned and benchmarked CNN, transformer, and GAN-based models.",
+          "Cut scan time by up to 3x.",
+        ],
+      },
     ],
-    tags: ["Trustworthy ML", "Security", "CNN / ResNet"],
-    links: [
-      { label: "Springer", href: "https://link.springer.com/chapter/10.1007/978-3-032-08649-5_21" },
-      { label: "arXiv", href: "https://arxiv.org/abs/2508.11817" },
-    ],
-    tabId: "aes-key-recovery",
   },
   {
-    title: "Sediment estimation from satellite imagery",
-    question: "Do models hold up across sensors and time periods?",
-    lab: "Remote Sensing & Flood Modeling, USM",
-    advisor: "Dr. Kayla Stan",
-    period: "Sep 2025 – Apr 2026",
-    status: "Eagle SPUR grant · presented at MidSouth ASPRS 2026",
-    summary: "Estimates suspended sediment in Nepal's Koshi River to improve flood-risk models.",
-    points: [
-      "Paired field measurements with Landsat and Sentinel-2 imagery, and benchmarked tree-ensemble and neural-network regressors.",
-      "Studied how well models transfer across time periods and satellite sensors, and what drives their generalization.",
+    heading: "Presented",
+    papers: [
+      {
+        title: "ML-Based Sediment Concentration Estimation Using Sentinel-2 Imagery",
+        venue: "Oral presentation, 2026 MidSouth ASPRS Conference, Oak Ridge, TN",
+        lab: "Advised by Dr. Kayla Stan, USM · Funded by an Eagle SPUR grant",
+        period: "2025 – 2026",
+        explanation:
+          "Sediment changes how rivers flood, but field measurements are scarce. This project estimates sediment in Nepal's Koshi River from satellite images, and tests whether the models still work on other sensors and time periods.",
+        points: [
+          "Paired field measurements with Landsat and Sentinel-2 imagery.",
+          "Benchmarked tree-ensemble and neural-network regressors, and studied what limits their generalization.",
+        ],
+        tabId: "sediment-flux",
+      },
     ],
-    tags: ["Distribution Shift", "Generalization", "Remote Sensing"],
-    tabId: "sediment-flux",
   },
 ];
