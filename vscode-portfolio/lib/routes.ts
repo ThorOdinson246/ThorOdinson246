@@ -29,7 +29,7 @@ export const routes: RouteDef[] = [
     path: "/about/",
     title: "About",
     description:
-      "About Mukesh Poudel, a software and ML/AI engineer who builds machine-learning systems and ships full-stack products.",
+      "About Mukesh Poudel, a researcher, software and ML/AI engineer working on efficient deep learning and computer vision.",
   },
   {
     tab: "skills",
@@ -43,21 +43,21 @@ export const routes: RouteDef[] = [
     path: "/projects/",
     title: "Projects",
     description:
-      "Projects by Mukesh Poudel: efficient AI (whatisit), open-source developer tools, full-stack apps, and ML research.",
+      "Projects by Mukesh Poudel: ML research, efficient AI (whatisit), open-source developer tools, and full-stack apps.",
   },
   {
     tab: "open-source",
     path: "/open-source/",
     title: "Open Source",
     description:
-      "Open-source work and published packages by Mukesh Poudel, including photo-particles (npm) and whatwasit (PyPI).",
+      "Open-source contributions by Mukesh Poudel, including merged work in PyTables, SpikeInterface, and Vitals.",
   },
   {
     tab: "resume",
     path: "/resume/",
     title: "Résumé",
     description:
-      "Résumé of Mukesh Poudel, software and ML/AI engineer: experience, publications, projects, and skills.",
+      "Résumé of Mukesh Poudel, researcher, software and ML/AI engineer: research, publications, projects, and skills.",
   },
   {
     tab: "contact",

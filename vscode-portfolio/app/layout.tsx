@@ -27,12 +27,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mukeshpoudel.com.np"),
   title: "Mukesh Poudel",
   description:
-    "Mukesh Poudel — Software, AI, and Geospatial engineer. Explore my projects, skills, and research.",
+    "Mukesh Poudel — Researcher, software and ML/AI engineer working on efficient deep learning and computer vision. Explore my research, projects, and publications.",
   keywords: [
     "Mukesh Poudel",
     "Software Engineer",
     "Artificial Intelligence",
-    "Geospatial",
+    "Efficient Deep Learning",
+    "Computer Vision",
+    "Research",
     "Portfolio",
     "Machine Learning",
   ],
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mukesh Poudel",
     description:
-      "Software, AI, and Geospatial engineer. Explore my projects, skills, and research.",
+      "Researcher, software and ML/AI engineer working on efficient deep learning and computer vision.",
     url: "https://mukeshpoudel.com.np",
     siteName: "Mukesh Poudel",
     images: [{ url: "/images/me.jpg", width: 500, height: 500, alt: "Mukesh Poudel" }],
@@ -58,7 +60,7 @@ const jsonLd = {
       "@id": "https://mukeshpoudel.com.np/#person",
       name: "Mukesh Poudel",
       url: "https://mukeshpoudel.com.np",
-      jobTitle: "Software and ML/AI Engineer",
+      jobTitle: "Researcher, Software and ML/AI Engineer",
       sameAs: [
         "https://github.com/ThorOdinson246",
         "https://www.linkedin.com/in/mukesh-poudel-246mp",

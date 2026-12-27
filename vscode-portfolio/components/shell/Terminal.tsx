@@ -126,7 +126,7 @@ export function Terminal() {
       case "whoami":
         return (
           <div className="space-y-1 text-text-muted">
-            <p className="text-text-body">{identity.name} · Software · AI · Web · Geospatial</p>
+            <p className="text-text-body">{identity.name} · {identity.focus}</p>
             <p>{identity.intro}</p>
           </div>
         );
@@ -344,7 +344,7 @@ function Neofetch() {
     ["Editor", "VS Code"],
     ["DE", "Portfolio.app"],
     ["Languages", "Python, C++, JavaScript, Dart"],
-    ["Focus", "Software · AI · Web · Geospatial"],
+    ["Focus", identity.focus],
     ["Contact", identity.email],
   ];
   return (
