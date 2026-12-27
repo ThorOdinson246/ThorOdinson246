@@ -51,6 +51,7 @@ export function Home() {
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-text-muted">{identity.tagline}</p>
           <p className="mt-4 text-[14px] font-medium text-accent-link">{identity.status}</p>
+          <p className="mt-1 text-[14px] text-text-muted">{identity.relocation}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             {socials.map((s) => (
               <a

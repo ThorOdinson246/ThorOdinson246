@@ -8,6 +8,7 @@ export function About() {
       <Heading>Intro</Heading>
       <p>{identity.intro}</p>
       <p className="mt-4 text-accent-link">{identity.status}</p>
+      <p className="mt-1 text-text-muted">{identity.relocation}</p>
     </EditorSurface>
   );
 }
